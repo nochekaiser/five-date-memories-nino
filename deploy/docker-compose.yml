@@ -1,0 +1,15 @@
+# Local / LAN hosting over plain HTTP (fine for localhost testing).
+# For PUBLIC hosting you must add HTTPS — see deploy/README.md (Cloudflare
+# Tunnel or the Caddy compose file).
+#
+#   cd deploy
+#   docker compose up -d --build
+#   open http://localhost:8000
+
+services:
+  vn:
+    build: .
+    image: nino-vn-web
+    ports:
+      - "8000:80"
+    restart: unless-stopped

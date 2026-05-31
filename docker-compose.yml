@@ -1,0 +1,42 @@
+services:
+  # Static file server for the Ren'Py web build (nginx).
+  vn-web:
+    build: ./docker
+    image: nino-vn-web:latest
+    container_name: nino-vn-web
+    restart: unless-stopped
+    expose:
+      - "80"               # reachable by Caddy on the internal network
+    ports:
+      - "8080:80"          # optional: direct HTTP access at http://localhost:8080
+
+    # While iterating on the web export you can serve docker/web directly
+    # (no image rebuild) by uncommenting this and running `docker compose up -d`
+    # after each build_web.ps1. The nginx config still comes from the image.
+    # volumes:
+    #   - ./docker/web:/usr/share/nginx/html:ro
+
+  # Reverse proxy with automatic HTTPS (Let's Encrypt) in front of vn-web.
+  caddy:
+    image: caddy:2-alpine
+    container_name: nino-vn-caddy
+    restart: unless-stopped
+    depends_on:
+      - vn-web
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"      # HTTP/3
+    environment:
+      # Set to your domain for real HTTPS, e.g. SITE_ADDRESS=vn.example.com
+      # (put it in a .env file next to this one, or export it). Defaults to
+      # localhost, which uses Caddy's internal CA.
+      SITE_ADDRESS: ${SITE_ADDRESS:-localhost}
+    volumes:
+      - ./docker/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data      # persists issued certificates across restarts
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

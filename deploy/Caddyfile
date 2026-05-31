@@ -1,0 +1,16 @@
+# Caddy serves the web build AND obtains/renews HTTPS automatically (Let's
+# Encrypt) once your domain's DNS points at this host and ports 80+443 are open.
+# Replace vn.example.com with your real domain.
+
+vn.example.com {
+    root * /srv
+    file_server
+
+    # Same cross-origin isolation headers Ren'Py-web needs.
+    header Cross-Origin-Opener-Policy   "same-origin"
+    header Cross-Origin-Embedder-Policy "require-corp"
+
+    # Caddy serves .wasm as application/wasm by default; this is just insurance.
+    @wasm path *.wasm
+    header @wasm Content-Type application/wasm
+}

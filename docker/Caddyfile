@@ -1,0 +1,19 @@
+# Caddy reverse proxy with automatic HTTPS for the Ren'Py web build.
+#
+# SITE_ADDRESS controls the site:
+#   - a real domain (e.g. vn.example.com) -> Caddy auto-provisions a
+#     Let's Encrypt certificate and serves HTTPS.
+#   - "localhost" (default) -> Caddy serves https://localhost with its own
+#     internal CA (handy for testing the TLS path locally).
+{$SITE_ADDRESS:localhost} {
+
+	reverse_proxy vn-web:80
+
+	# Re-assert cross-origin isolation at the edge. `header` uses replace
+	# semantics, so even though nginx also sends these, the client receives
+	# exactly ONE of each (a duplicated COEP value would disable isolation
+	# and break the game).
+	header Cross-Origin-Opener-Policy   "same-origin"
+	header Cross-Origin-Embedder-Policy "require-corp"
+	header Cross-Origin-Resource-Policy "same-origin"
+}

@@ -1,0 +1,35 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls /c/Program*/RenPy*)",
+      "Read(//c/Users/Noche/**)",
+      "WebFetch(domain:5hanayome.fandom.com)",
+      "Bash(./renpy.sh \"E:\\\\visual novel\\\\5 Dates with Nino Nakano\" lint)",
+      "PowerShell(& \"C:\\\\Users\\\\Noche\\\\Documents\\\\renpy-8.5.3-sdk\\\\renpy.exe\" \"E:\\\\visual novel\\\\5 Dates with Nino Nakano\" lint | Select-Object -Last 30)",
+      "PowerShell(& \"C:\\\\Users\\\\Noche\\\\Documents\\\\renpy-8.5.3-sdk\\\\renpy.exe\" \"E:\\\\visual novel\\\\5 Dates with Nino Nakano\" lint | Select-Object -Last 12)",
+      "PowerShell(& \"C:\\\\Users\\\\Noche\\\\Documents\\\\renpy-8.5.3-sdk\\\\renpy.exe\" \"E:\\\\visual novel\\\\5 Dates with Nino Nakano\" lint | Select-Object -Last 25)",
+      "PowerShell(& \"C:\\\\Users\\\\Noche\\\\Documents\\\\renpy-8.5.3-sdk\\\\renpy.exe\" \"E:\\\\visual novel\\\\5 Dates with Nino Nakano\" lint | Select-Object -Last 20)",
+      "PowerShell(& \"C:\\\\Users\\\\Noche\\\\Documents\\\\renpy-8.5.3-sdk\\\\renpy.exe\" \"E:\\\\visual novel\\\\5 Dates with Nino Nakano\" lint | Select-Object -Last 14)",
+      "Bash(python -c \"import PIL; print\\('PIL', PIL.__version__\\)\")",
+      "Bash(python3 -c \"import PIL; print\\('PIL', PIL.__version__\\)\")",
+      "Bash(python -m pip install pillow --quiet)",
+      "Bash(python *)",
+      "PowerShell(Get-ChildItem *)",
+      "PowerShell(python \"E:\\\\visual novel\\\\5 Dates with Nino Nakano\\\\tools\\\\check_alpha.py\")",
+      "PowerShell(python \"E:\\\\visual novel\\\\5 Dates with Nino Nakano\\\\tools\\\\preview_bg.py\")",
+      "PowerShell(python \"E:\\\\visual novel\\\\5 Dates with Nino Nakano\\\\tools\\\\_test_one.py\")",
+      "PowerShell(python \"E:\\\\visual novel\\\\5 Dates with Nino Nakano\\\\tools\\\\_sim.py\")",
+      "PowerShell(python \"E:\\\\visual novel\\\\5 Dates with Nino Nakano\\\\tools\\\\compress_audio.py\")",
+      "PowerShell(tail *)",
+      "Bash(\"C:\\\\Users\\\\Noche\\\\Documents\\\\renpy-8.5.3-sdk\\\\renpy.exe\" . lint)",
+      "PowerShell(& \"C:\\\\Users\\\\Noche\\\\Documents\\\\renpy-8.5.3-sdk\\\\renpy.exe\" \"E:\\\\visual novel\\\\5 Dates with Nino Nakano\" lint 2>&1 | Select-Object -Last 20)",
+      "PowerShell(& \"C:\\\\Users\\\\Noche\\\\Documents\\\\renpy-8.5.3-sdk\\\\renpy.exe\" \"E:\\\\visual novel\\\\5 Dates with Nino Nakano\" lint 2>&1 | Select-Object -Last 15)",
+      "Bash(\"C:\\\\Users\\\\Noche\\\\Documents\\\\renpy-8.5.3-sdk\\\\renpy.exe\" \"E:\\\\visual novel\\\\5 Dates with Nino Nakano\" lint)",
+      "PowerShell(pip show *)",
+      "Bash(translat\" 2>/dev/null; echo \"--- check for korean/japanese common tl ---\"; find \"C:\\\\Users\\\\Noche\\\\Documents\\\\renpy-8.5.3-sdk\\\\renpy\\\\common\" -ipath \"*korean*\" -o -ipath \"*tl*korean*\" 2>/dev/null | head)",
+      "Bash(cd /tmp)",
+      "Bash(printf '<!DOCTYPE html>\\\\n<html>\\\\n<head>\\\\n  <meta charset=\"utf-8\">\\\\n</head>\\\\n<body></body>\\\\n</html>\\\\n')",
+      "Bash(sed -i '0,/<head[^>]*>/s##&\\\\n    <script src=\"coi-serviceworker.js\"></script>#' t.html)"
+    ]
+  }
+}

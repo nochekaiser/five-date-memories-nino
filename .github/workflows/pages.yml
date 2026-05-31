@@ -1,0 +1,62 @@
+name: Deploy web build to GitHub Pages
+
+# Publishes the committed Ren'Py web export (docker/web) to GitHub Pages, adding
+# the coi-serviceworker shim so cross-origin isolation works without server
+# headers. The export itself is built locally (needs the Ren'Py SDK + web
+# support) and committed; this workflow only assembles + deploys it.
+#
+# One-time repo setup: Settings -> Pages -> Source: "GitHub Actions".
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - "docker/web/**"
+      - "tools/coi-serviceworker.js"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Assemble Pages artifact
+        run: |
+          set -euo pipefail
+          if [ ! -f docker/web/index.html ]; then
+            echo "::error::docker/web/index.html is missing. Build the web export locally (docker/build_web.ps1) and commit docker/web/ first."
+            exit 1
+          fi
+          mkdir -p _site
+          cp -r docker/web/. _site/
+          rm -f _site/index.html.symbols
+          touch _site/.nojekyll
+          # NOTE: this build is single-threaded (no SharedArrayBuffer), so no
+          # cross-origin isolation / coi-serviceworker shim is needed. If you
+          # rebuild with a threaded Ren'Py, add tools/coi-serviceworker.js here
+          # and inject it as the first <head> script.
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

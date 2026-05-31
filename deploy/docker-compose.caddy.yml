@@ -1,0 +1,25 @@
+# PUBLIC hosting with automatic HTTPS (run this on a server/VPS that owns the
+# domain and has ports 80 + 443 reachable from the internet).
+#
+#   1. Edit Caddyfile -> set your real domain.
+#   2. Put the web build in ./web (same as the nginx setup).
+#   3. docker compose -f docker-compose.caddy.yml up -d
+#
+# Caddy fetches a TLS cert on first run; give DNS a few minutes to propagate.
+
+services:
+  caddy:
+    image: caddy:2-alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./web:/srv:ro
+      - caddy_data:/data      # persists certificates across restarts
+      - caddy_config:/config
+    restart: unless-stopped
+
+volumes:
+  caddy_data:
+  caddy_config:
